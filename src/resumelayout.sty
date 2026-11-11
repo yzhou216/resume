@@ -1,0 +1,65 @@
+% SPDX-FileCopyrightText: 2022-2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+%
+% SPDX-License-Identifier: 0BSD OR CC0-1.0
+
+% Layout for resume.tex.  It is kept apart from the content, which carries
+% its own license, so that it can be reused freely.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{resumelayout}
+
+\RequirePackage[margin=0.75in]{geometry}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[hidelinks]{hyperref}
+
+\urlstyle{same}
+
+\setlength{\parindent}{0pt}
+\setlist[itemize]{nosep, beginpenalty=10000}
+
+\titleformat{\section}{\bfseries}{}{0pt}{\MakeUppercase}[\titlerule]
+\titlespacing*{\section}{0pt}{\bigskipamount}{\smallskipamount}
+
+% \name{<name>} sets the name of the person.  The contacts environment sets
+% it at the top of the page, and resume.cfg uses it as the HTML title.
+\newcommand*{\resumename}{}
+\newcommand{\name}[1]{\renewcommand*{\resumename}{#1}}
+
+% Name followed by contact details, one row per line.  Separate the items of
+% a row with \sep and end every row but the last with \\.
+\newcommand*{\sep}{\textbar\space}
+\newenvironment{contacts}{%
+  \begin{center}
+    {\Large\bfseries\resumename} \\[\smallskipamount]
+    \itshape
+}{%
+  \end{center}
+}
+
+% Organization, location, role, dates; body is a list of \item
+\newenvironment{entry}[4]{%
+  \textbf{#1} \hfill \textbf{#2} \\
+  #3 \hfill \textbf{#4}
+  \begin{itemize}
+}{%
+  \end{itemize}
+  \medskip
+}
+
+% \license{<url>}{<notice>} sets the license of the document.  The notice is
+% centered in the footer of every page, and resume.cfg reuses both values for
+% the HTML build.  Both stay empty until \license is called.
+\newcommand*{\licenseurl}{}
+\newcommand*{\licensenotice}{}
+\newcommand{\license}[2]{%
+  \renewcommand*{\licenseurl}{#1}%
+  \renewcommand*{\licensenotice}{#2}%
+}
+
+% Empty header; license notice in the footer
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\licensenotice}
+\pagestyle{fancy}
